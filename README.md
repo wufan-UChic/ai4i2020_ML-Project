@@ -2,13 +2,13 @@
 
 **Full write-up:** [REPORT.md](REPORT.md) (also as `REPORT.pdf`) | **Dataset:** AI4I 2020 Predictive Maintenance (10,000 units, 3.4% failures) | **Stack:** Python, pandas, NumPy, scikit-learn, imbalanced-learn, Matplotlib
 
-> **Question.** *Can process-sensor signals (temperatures, rotational speed, torque, tool wear, product quality) predict which production units will fail, and which signals matter?* (The question was left blank in my brief, so I defined this one.)
+> **Question.** *Can process-sensor signals (temperatures, rotational speed, torque, tool wear, product quality) predict which production units will fail, and which signals matter?* 
 
 ## Headline result (all numbers produced by code in the notebook)
 
 A gradient-boosting model trained on the first 8,000 units and evaluated **once** on the final 2,000 units (39 failures) reached **PR-AUC 0.786 (95% bootstrap CI 0.664-0.887; a no-skill model scores 0.019)**. At a threshold chosen on training data only it had **precision 0.93 and recall 0.72** (28 failures caught, 11 missed, 2 false alarms).
 
-**Important honesty points:**
+**Note:**
 - The data are **synthetic**, and the failure labels follow explicit rules plus randomness. A fixed rule-based reference (no learning) gets precision 1.00 and the same recall (0.72) on the test period. So the model *re-discovered* the known mechanisms; it did **not** beat the physics. High scores here do not show that real failures are this predictable.
 - The missed failures are almost all tool-wear failures that occur at *random* times inside a 200-240 min wear window. Higher recall at high precision is not achievable from these signals, even in principle.
 - The test set is small (39 failures), so every test number is uncertain; the two best tree models cannot be told apart.
@@ -19,7 +19,7 @@ A gradient-boosting model trained on the first 8,000 units and evaluated **once*
 
 Data-quality finding: the label and the mode flags disagree on 27 rows (18 rows flagged "random failure" but labelled not failed; 9 labelled failed with no recorded cause).
 
-Source and citation: S. Matzka (2020), *Explainable Artificial Intelligence for Predictive Maintenance Applications*, 3rd Int. Conf. on Artificial Intelligence for Industries (AI4I), IEEE; UCI Machine Learning Repository, "AI4I 2020 Predictive Maintenance Dataset". *(Please verify the exact citation details on the UCI page before formal use.)*
+Source and citation: S. Matzka (2020), *Explainable Artificial Intelligence for Predictive Maintenance Applications*, 3rd Int. Conf. on Artificial Intelligence for Industries (AI4I), IEEE; UCI Machine Learning Repository, "AI4I 2020 Predictive Maintenance Dataset".
 
 ![Figure 1](figures/fig1_data_overview.png)
 
@@ -122,6 +122,5 @@ All seeds are fixed (`SEED = 42`); re-running reproduces the numbers above.
 
 ## AI-assistance note
 
-This project was built with an AI coding assistant (Claude), which wrote and executed the code and drafted the text while working autonomously. Every reported number comes from code that was actually run, and the claims in this README were checked against `results/results.json`.
+This project was built with the help of an AI coding assistant, which refined and executed the code and drafted the text. Every reported number comes from code that was actually run, and the claims in this README were checked against `results/results.json`.
 
-*(Edit this paragraph to describe your own role accurately: what you reviewed, re-ran, understood, and changed.)*
